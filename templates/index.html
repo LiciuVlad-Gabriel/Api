@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Flask Security Analyzer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .hero-gradient {
+            background: linear-gradient(180deg, #FFFFFF 0%, #F0F4FF 100%);
+        }
+        .btn-primary {
+            background-color: #007BFF;
+        }
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+        .btn-secondary {
+            border-color: #007BFF;
+            color: #007BFF;
+        }
+        .btn-secondary:hover {
+            background-color: #e6f2ff;
+        }
+        .feature-icon {
+            background-color: #e6f2ff;
+            color: #007BFF;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+<header class="bg-white shadow-sm sticky top-0 z-50">
+<nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+<a class="flex items-center space-x-2" href="#">
+<span class="material-icons text-blue-600 text-3xl">security</span>
+<span class="text-2xl font-bold text-gray-800">FlaskGuard</span>
+</a>
+<div class="space-x-4 flex items-center">
+<a class="text-gray-600 hover:text-blue-600 transition-colors" href="#">Features</a>
+<a class="text-gray-600 hover:text-blue-600 transition-colors" href="#">Docs</a>
+<a class="text-gray-600 hover:text-blue-600 transition-colors" href="#">Pricing</a>
+<a class="py-2 px-4 border border-blue-600 text-blue-600 rounded-md hover:bg-blue-50 transition-colors" href="#">Log In</a>
+<a class="py-2 px-4 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors" href="#">Register</a>
+</div>
+</nav>
+</header>
+<main>
+<section class="hero-gradient py-20 md:py-32">
+<div class="container mx-auto px-6 text-center">
+<h1 class="text-5xl md:text-7xl font-extrabold text-gray-900 mb-6 leading-tight">
+                    Secure Your Flask Apps.
+                    <br class="hidden md:block"/>
+                    Effortlessly.
+                </h1>
+<p class="text-lg md:text-xl text-gray-600 mb-10 max-w-3xl mx-auto">
+                    FlaskGuard analyzes your web application's URL or GitHub repository to identify security vulnerabilities, helping you build more robust and secure Flask applications.
+                </p>
+<div class="flex justify-center space-x-4">
+<a class="py-3 px-8 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 transition-colors text-lg" href="#analyze">
+                        Start Analyzing
+                    </a>
+<a class="py-3 px-8 border border-gray-300 text-gray-700 font-semibold rounded-lg hover:bg-gray-100 transition-colors text-lg" href="#">
+                        Learn More
+                    </a>
+</div>
+</div>
+</section>
+<section class="py-16 md:py-24 bg-white" id="analyze">
+<div class="container mx-auto px-6">
+<h2 class="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-6">Analyze Your Application</h2>
+<p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+                    Provide your application's URL or GitHub repository link. We'll scan it for common security issues and provide a detailed report.
+                </p>
+<div class="max-w-2xl mx-auto bg-gray-50 p-8 rounded-xl shadow-lg">
+<form class="space-y-6">
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-1" for="app_url">Application URL</label>
+<div class="relative rounded-md shadow-sm">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-icons text-gray-400">link</span>
+</div>
+<input class="focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 sm:text-sm border-gray-300 rounded-md py-3 px-4" id="app_url" name="app_url" placeholder="https://yourapp.com" type="url"/>
+</div>
+</div>
+<div class="relative flex items-center">
+<div class="flex-grow border-t border-gray-300"></div>
+<span class="flex-shrink mx-4 text-gray-500">OR</span>
+<div class="flex-grow border-t border-gray-300"></div>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-1" for="github_url">GitHub Repository URL</label>
+<div class="relative rounded-md shadow-sm">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-icons text-gray-400">code</span>
+</div>
+<input class="focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 sm:text-sm border-gray-300 rounded-md py-3 px-4" id="github_url" name="github_url" placeholder="https://github.com/user/repo" type="url"/>
+</div>
+</div>
+<div>
+<button class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors" type="submit">
+<span class="material-icons mr-2">search</span>
+                                Analyze Now
+                            </button>
+</div>
+</form>
+</div>
+</div>
+</section>
+<section class="py-16 md:py-24 bg-gray-50">
+<div class="container mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Why Choose FlaskGuard?</h2>
+<p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                        We provide comprehensive security analysis tailored for Flask applications, helping you develop with confidence.
+                    </p>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<div class="bg-white p-8 rounded-xl shadow-lg_ hover:shadow-xl transition-shadow">
+<div class="flex items-center justify-center feature-icon w-16 h-16 rounded-full mb-6">
+<span class="material-icons text-3xl">verified_user</span>
+</div>
+<h3 class="text-xl font-semibold text-gray-900 mb-3">Comprehensive Scans</h3>
+<p class="text-gray-600">
+                            Detects a wide range of vulnerabilities including XSS, SQL Injection, CSRF, and insecure configurations specific to Flask.
+                        </p>
+</div>
+<div class="bg-white p-8 rounded-xl shadow-lg_ hover:shadow-xl transition-shadow">
+<div class="flex items-center justify-center feature-icon w-16 h-16 rounded-full mb-6">
+<span class="material-icons text-3xl">code_off</span>
+</div>
+<h3 class="text-xl font-semibold text-gray-900 mb-3">Source Code Analysis</h3>
+<p class="text-gray-600">
+                            Analyze your GitHub repositories directly to find vulnerabilities early in the development lifecycle.
+                        </p>
+</div>
+<div class="bg-white p-8 rounded-xl shadow-lg_ hover:shadow-xl transition-shadow">
+<div class="flex items-center justify-center feature-icon w-16 h-16 rounded-full mb-6">
+<span class="material-icons text-3xl">summarize</span>
+</div>
+<h3 class="text-xl font-semibold text-gray-900 mb-3">Actionable Reports</h3>
+<p class="text-gray-600">
+                            Receive clear, detailed reports with remediation advice to quickly fix identified security flaws.
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<section class="bg-blue-600 text-white py-16 md:py-24">
+<div class="container mx-auto px-6 text-center">
+<h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Secure Your Flask App?</h2>
+<p class="text-lg text-blue-100 mb-10 max-w-xl mx-auto">
+                    Join developers who trust FlaskGuard to keep their applications safe. Get started today.
+                </p>
+<a class="py-3 px-10 bg-white text-blue-600 font-semibold rounded-lg shadow-md hover:bg-blue-50 transition-colors text-lg" href="#analyze">
+                    Get Started Free
+                </a>
+</div>
+</section>
+</main>
+<footer class="bg-gray-800 text-gray-400 py-12">
+<div class="container mx-auto px-6">
+<div class="grid md:grid-cols-3 gap-8">
+<div>
+<h5 class="text-lg font-semibold text-white mb-4">FlaskGuard</h5>
+<p class="text-sm mb-4">
+                        Automated security analysis for Flask web applications.
+                    </p>
+<div class="flex space-x-4">
+<a class="hover:text-white" href="#"><span class="material-icons">facebook</span></a>
+<a class="hover:text-white" href="#"><svg aria-hidden="true" class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+<path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"></path>
+</svg></a>
+<a class="hover:text-white" href="#"><span class="material-icons">link</span></a>
+</div>
+</div>
+<div>
+<h5 class="text-lg font-semibold text-white mb-4">Product</h5>
+<ul class="space-y-2 text-sm">
+<li><a class="hover:text-white" href="#">Features</a></li>
+<li><a class="hover:text-white" href="#">Pricing</a></li>
+<li><a class="hover:text-white" href="#">Documentation</a></li>
+<li><a class="hover:text-white" href="#">Changelog</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-lg font-semibold text-white mb-4">Company</h5>
+<ul class="space-y-2 text-sm">
+<li><a class="hover:text-white" href="#">About Us</a></li>
+<li><a class="hover:text-white" href="#">Contact</a></li>
+<li><a class="hover:text-white" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-white" href="#">Terms of Service</a></li>
+</ul>
+</div>
+</div>
+<div class="mt-10 border-t border-gray-700 pt-8 text-center text-sm">
+<p>© 2024 FlaskGuard. All rights reserved.</p>
+</div>
+</div>
+</footer>
+
+</body></html>

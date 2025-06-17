@@ -1,0 +1,78 @@
+services:
+  web:
+    build: .
+    command: bash -c 'while !</dev/tcp/db/5432; do sleep 1; done; uvicorn main:app --host 0.0.0.0 --reload'
+    volumes:
+      - .:/app
+      - uploads:/app/uploads
+    ports:
+      - 8000:8000
+    depends_on:
+      db:
+        condition: service_healthy
+      nuclei:
+        condition: service_healthy
+      # zap:
+      #   condition: service_healthy
+      # arachni:
+      #  condition: service_healthy
+    env_file:
+      - .env
+
+  db:
+    image: postgres:15-alpine
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data/
+    expose:
+      - 5432
+    environment:
+      - POSTGRES_USER=fastapi_traefik
+      - POSTGRES_PASSWORD=fastapi_traefik
+      - POSTGRES_DB=fastapi_traefik
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fastapi_traefik"]
+      interval: 10s
+      retries: 5
+      timeout: 5s
+
+  # zap:
+  #   image: ghcr.io/zaproxy/zaproxy:stable
+  #   command: zap.sh -daemon -host 0.0.0.0 -port 8080 -config api.disablekey=true -config api.addrs.addr.name=.* -config api.addrs.addr.regex=true -config log4j2.level=DEBUG
+  #   ports:
+  #     - 8080:8080
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "curl -s http://localhost:8080"]
+  #     interval: 10s
+  #     retries: 5
+  #     timeout: 5s
+
+  # arachni:
+  #   image: arachni/arachni:latest
+  #   ports:
+  #     - 9292:9292
+  #   environment:
+  #     - SERVER_ROOT_PASSWORD=arachniPAswr2343
+  #     - ARACHNI_USERNAME=arachniusername1231asd32
+  #     - ARACHNI_PASSWORD=arachniusername1231asd32
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "curl -s http://localhost:9292"]
+  #     interval: 10s
+  #     retries: 5
+  #     timeout: 5s
+  #   deploy:
+  #     resources:
+  #       limits:
+  #         cpus: '4.0'
+
+  nuclei:
+    image: projectdiscovery/nuclei:latest
+    entrypoint: ["sh", "-c", "while true; do sleep 5; done"]
+    healthcheck:
+      test: ["CMD-SHELL", "nuclei -version"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  postgres_data:
+  uploads:

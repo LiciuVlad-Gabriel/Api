@@ -1,0 +1,12 @@
+fastapi[all]
+uvicorn[standard] 
+asyncpg
+ormar
+psycopg2-binary
+pydantic-settings
+pyjwt 
+passlib[bcrypt]
+aiofiles
+python-multipart
+pydantic[email]
+python-owasp-zap-v2.4

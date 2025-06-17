@@ -1,0 +1,5 @@
+# Ignore the reports directory
+reports/
+
+# Ignore the postgres_datta file or directory
+postgres_data/
