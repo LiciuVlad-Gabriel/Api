@@ -1,1 +1,14 @@
 	https://www.advicemedia.ro/
+
+	wapiti -u https://www.advicemedia.ro --max-scan-time 600 -S aggressive --max-files-per-dir 50
+
+
+	🎯 2. Where to find them
+Platform	Strategy
+LinkedIn	Find CISOs, CTOs, and agency owners. Message them or run ads.
+Freelance sites	Upwork, Freelancer, Fiverr — look for security audit or pentest jobs
+Startup directories	Crunchbase, Product Hunt, Betalist — contact early-stage companies
+Job boards	Look for companies hiring for pentesting — they might need your tool
+Reddit & Hacker News	Offer a demo in r/cybersecurity, r/startups, or on HN "Show HN" posts
+Security Slack/Discords	Join communities like OWASP, Infosec Exchange, DEFCON groups
+B2B platforms	Use sites like Clutch, G2, Capterra to list your tool

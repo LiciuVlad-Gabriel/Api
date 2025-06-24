@@ -1,0 +1,403 @@
+<html><head>
+<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Inter%3Awght%40400%3B500%3B600%3B700%3B900&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900" onload="this.rel='stylesheet'" rel="stylesheet"/>
+<title>Stitch Design</title>
+<link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<meta charset="utf-8"/>
+<style type="text/tailwindcss">
+    :root {
+      --primary-color: #2563eb;
+      --secondary-color: #ffffff;
+      --accent-color: #10b981;
+      --text-primary: #1f2937;
+      --text-secondary: #6b7280;
+      --border-color: #e5e7eb;
+      --background-color: #f9fafb;
+    }
+    .severity-critical {
+      background-color: #dc2626;
+      color: white;
+    }
+    .severity-high {
+      background-color: #f97316;
+      color: white;
+    }
+    .severity-medium {
+      background-color: #facc15;
+      color: #1f2937;
+    }
+    .severity-low {
+      background-color: #22c55e;
+      color: white;
+    }
+    .severity-informational {
+      background-color: #3b82f6;
+      color: white;
+    }
+    details>summary {
+      list-style: none;
+    }
+    details>summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .details-arrow-open {
+      display: inline-block;
+    }
+    details:not([open]) .details-arrow-closed {
+      display: inline-block;
+    }
+    .details-arrow-open,
+    .details-arrow-closed {
+      display: none;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 8px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: var(--border-color);
+      border-radius: 10px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: var(--primary-color);
+      border-radius: 10px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #1d4ed8;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background-color)]" style='font-family: Inter, "Noto Sans", sans-serif;'>
+<div class="relative flex size-full min-h-screen flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[var(--border-color)] px-6 sm:px-10 py-4 shadow-sm bg-[var(--primary-color)] text-white fixed top-0 left-0 right-0 z-50">
+<div class="flex items-center gap-3">
+<div class="size-10 text-white">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 4C12.95 4 4 7.58 4 12C4 15.86 10.37 19.09 18 20.49V27.51C10.37 28.91 4 32.14 4 36C4 40.42 12.95 44 24 44C35.05 44 44 40.42 44 36C44 32.14 37.63 28.91 30 27.51V20.49C37.63 19.09 44 15.86 44 12C44 7.58 35.05 4 24 4ZM24 16C17.37 16 12 14.21 12 12C12 9.79 17.37 8 24 8C30.63 8 36 9.79 36 12C36 14.21 30.63 16 24 16ZM24 40C17.37 40 12 38.21 12 36C12 33.79 17.37 32 24 32C30.63 32 36 33.79 36 36C36 38.21 30.63 40 24 40Z" fill="currentColor"></path>
+</svg>
+</div>
+<h1 class="text-2xl font-bold leading-tight tracking-tight">Security Scan Report</h1>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden sm:flex items-center gap-6">
+<a class="text-gray-200 hover:text-white text-sm font-medium leading-normal transition-colors" href="#">Dashboard</a>
+<a class="text-gray-200 hover:text-white text-sm font-medium leading-normal transition-colors" href="#">Scans</a>
+<a class="text-white text-sm font-semibold leading-normal border-b-2 border-white pb-1" href="#">Reports</a>
+<a class="text-gray-200 hover:text-white text-sm font-medium leading-normal transition-colors" href="#">Settings</a>
+</nav>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-white" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB22j24W1tli7B1nDCBK-a1R_ehlIMTpwp2CrEhqDwqpperm-oCh5ofqj1jTADTeGKjcbrOFG-sKmtYia7eME_HPDHpYI6_RO5KTRawtw0ZBaoYbL020532CQHm8TEnuRPqjry4JP7StvZj6MfS8APHk1ivDdR4yJzXrpmCODG7rFZAxAhyvx423DYE7N1Ma5LNe1dY0Ayog1SZWNAYVfI7grsAfhkwfRR38QzHNSIxyc65lNlGHsY82Rvws3VJl2rrWmVyQE92Yw");'></div>
+</div>
+</header>
+<div class="flex flex-1 pt-20">
+<aside class="lg:w-72 bg-[var(--secondary-color)] p-6 border-r border-[var(--border-color)] shadow-md fixed left-0 top-20 bottom-0 overflow-y-auto custom-scrollbar hidden lg:block z-40">
+<div class="sticky top-0 bg-[var(--secondary-color)] py-3 z-10 -mt-3 -mx-3 px-3 mb-4">
+<h3 class="text-[var(--text-primary)] text-xl font-bold flex items-center">
+<svg class="h-6 w-6 mr-2 text-[var(--primary-color)]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Vulnerabilities
+            </h3>
+</div>
+<ul class="space-y-1">
+<li><a class="flex items-center py-2.5 px-3 text-sm text-[var(--text-secondary)] hover:bg-blue-50 hover:text-[var(--primary-color)] rounded-lg transition-colors group" href="#vulnerability-sql-injection">
+<span class="w-2.5 h-2.5 rounded-full severity-critical mr-3 flex-shrink-0 group-hover:scale-125 transition-transform"></span> <span class="truncate font-medium">SQL Injection</span></a></li>
+<li><a class="flex items-center py-2.5 px-3 text-sm text-[var(--text-secondary)] hover:bg-orange-50 hover:text-[var(--primary-color)] rounded-lg transition-colors group" href="#vulnerability-xss">
+<span class="w-2.5 h-2.5 rounded-full severity-high mr-3 flex-shrink-0 group-hover:scale-125 transition-transform"></span> <span class="truncate font-medium">Cross-Site Scripting</span></a></li>
+<li><a class="flex items-center py-2.5 px-3 text-sm text-[var(--text-secondary)] hover:bg-yellow-50 hover:text-[var(--primary-color)] rounded-lg transition-colors group" href="#vulnerability-idor">
+<span class="w-2.5 h-2.5 rounded-full severity-medium mr-3 flex-shrink-0 group-hover:scale-125 transition-transform"></span> <span class="truncate font-medium">IDOR</span></a></li>
+<li><a class="flex items-center py-2.5 px-3 text-sm text-[var(--text-secondary)] hover:bg-green-50 hover:text-[var(--primary-color)] rounded-lg transition-colors group" href="#vulnerability-missing-headers">
+<span class="w-2.5 h-2.5 rounded-full severity-low mr-3 flex-shrink-0 group-hover:scale-125 transition-transform"></span> <span class="truncate font-medium">Missing Headers</span></a></li>
+<li><a class="flex items-center py-2.5 px-3 text-sm text-[var(--text-secondary)] hover:bg-blue-50 hover:text-[var(--primary-color)] rounded-lg transition-colors group" href="#vulnerability-outdated-software">
+<span class="w-2.5 h-2.5 rounded-full severity-informational mr-3 flex-shrink-0 group-hover:scale-125 transition-transform"></span> <span class="truncate font-medium">Outdated Software</span></a></li>
+</ul>
+</aside>
+<main class="flex-1 lg:ml-72">
+<div class="lg:hidden bg-[var(--secondary-color)] p-4 border-b border-[var(--border-color)] shadow-sm sticky top-20 z-30">
+<details>
+<summary class="flex items-center justify-between cursor-pointer text-[var(--text-primary)] font-semibold">
+<span class="flex items-center">
+<svg class="h-5 w-5 mr-2 text-[var(--primary-color)]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 6h16M4 12h16m-7 6h7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+                  Vulnerabilities Menu
+                </span>
+<svg class="size-5 details-arrow-closed" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="m19.5 8.25-7.5 7.5-7.5-7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<svg class="size-5 details-arrow-open" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="m4.5 15.75 7.5-7.5 7.5 7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</summary>
+<ul class="mt-3 space-y-1">
+<li><a class="flex items-center py-2.5 px-3 text-sm text-[var(--text-secondary)] hover:bg-blue-50 hover:text-[var(--primary-color)] rounded-lg transition-colors group" href="#vulnerability-sql-injection">
+<span class="w-2.5 h-2.5 rounded-full severity-critical mr-3 flex-shrink-0 group-hover:scale-125 transition-transform"></span> <span class="truncate font-medium">SQL Injection</span></a></li>
+<li><a class="flex items-center py-2.5 px-3 text-sm text-[var(--text-secondary)] hover:bg-orange-50 hover:text-[var(--primary-color)] rounded-lg transition-colors group" href="#vulnerability-xss">
+<span class="w-2.5 h-2.5 rounded-full severity-high mr-3 flex-shrink-0 group-hover:scale-125 transition-transform"></span> <span class="truncate font-medium">Cross-Site Scripting</span></a></li>
+<li><a class="flex items-center py-2.5 px-3 text-sm text-[var(--text-secondary)] hover:bg-yellow-50 hover:text-[var(--primary-color)] rounded-lg transition-colors group" href="#vulnerability-idor">
+<span class="w-2.5 h-2.5 rounded-full severity-medium mr-3 flex-shrink-0 group-hover:scale-125 transition-transform"></span> <span class="truncate font-medium">IDOR</span></a></li>
+<li><a class="flex items-center py-2.5 px-3 text-sm text-[var(--text-secondary)] hover:bg-green-50 hover:text-[var(--primary-color)] rounded-lg transition-colors group" href="#vulnerability-missing-headers">
+<span class="w-2.5 h-2.5 rounded-full severity-low mr-3 flex-shrink-0 group-hover:scale-125 transition-transform"></span> <span class="truncate font-medium">Missing Headers</span></a></li>
+<li><a class="flex items-center py-2.5 px-3 text-sm text-[var(--text-secondary)] hover:bg-blue-50 hover:text-[var(--primary-color)] rounded-lg transition-colors group" href="#vulnerability-outdated-software">
+<span class="w-2.5 h-2.5 rounded-full severity-informational mr-3 flex-shrink-0 group-hover:scale-125 transition-transform"></span> <span class="truncate font-medium">Outdated Software</span></a></li>
+</ul>
+</details>
+</div>
+<div class="px-4 sm:px-8 md:px-12 py-10">
+<div class="layout-content-container flex flex-col max-w-full flex-1">
+<div class="flex flex-col sm:flex-row sm:justify-between items-start gap-6 p-6 sm:p-8 rounded-xl bg-[var(--secondary-color)] shadow-xl mb-10 border border-[var(--border-color)]">
+<div class="flex flex-col gap-2">
+<h2 class="text-[var(--text-primary)] text-3xl sm:text-4xl font-bold leading-tight">Website Security Scan Report</h2>
+<p class="text-[var(--text-secondary)] text-sm sm:text-base font-normal leading-normal">Scan of <span class="font-semibold text-[var(--primary-color)]">example.com</span> completed on <span class="font-semibold text-[var(--primary-color)]">July 26, 2024</span></p>
+</div>
+<button class="bg-[var(--primary-color)] hover:bg-blue-700 transition-colors text-white font-semibold py-2.5 px-5 sm:py-3 sm:px-6 rounded-lg flex items-center gap-2 shadow-md hover:shadow-lg text-sm sm:text-base w-full sm:w-auto justify-center">
+<svg class="size-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+                  Download Report
+                </button>
+</div>
+<section class="mb-10">
+<h3 class="text-[var(--text-primary)] text-2xl sm:text-3xl font-semibold leading-tight tracking-tight px-2 sm:px-4 pb-6 pt-2">Summary Dashboard</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 p-2">
+<div class="flex flex-col gap-3 rounded-xl p-6 border border-[var(--border-color)] bg-[var(--secondary-color)] shadow-lg hover:shadow-xl transition-shadow transform hover:-translate-y-1">
+<p class="text-red-600 text-lg sm:text-xl font-semibold leading-normal">Critical</p>
+<p class="text-[var(--text-primary)] text-4xl sm:text-5xl font-bold leading-tight">1</p>
+</div>
+<div class="flex flex-col gap-3 rounded-xl p-6 border border-[var(--border-color)] bg-[var(--secondary-color)] shadow-lg hover:shadow-xl transition-shadow transform hover:-translate-y-1">
+<p class="text-orange-500 text-lg sm:text-xl font-semibold leading-normal">High</p>
+<p class="text-[var(--text-primary)] text-4xl sm:text-5xl font-bold leading-tight">2</p>
+</div>
+<div class="flex flex-col gap-3 rounded-xl p-6 border border-[var(--border-color)] bg-[var(--secondary-color)] shadow-lg hover:shadow-xl transition-shadow transform hover:-translate-y-1">
+<p class="text-yellow-500 text-lg sm:text-xl font-semibold leading-normal">Medium</p>
+<p class="text-[var(--text-primary)] text-4xl sm:text-5xl font-bold leading-tight">3</p>
+</div>
+<div class="flex flex-col gap-3 rounded-xl p-6 border border-[var(--border-color)] bg-[var(--secondary-color)] shadow-lg hover:shadow-xl transition-shadow transform hover:-translate-y-1">
+<p class="text-green-500 text-lg sm:text-xl font-semibold leading-normal">Low</p>
+<p class="text-[var(--text-primary)] text-4xl sm:text-5xl font-bold leading-tight">4</p>
+</div>
+<div class="flex flex-col gap-3 rounded-xl p-6 border border-[var(--border-color)] bg-[var(--secondary-color)] shadow-lg hover:shadow-xl transition-shadow transform hover:-translate-y-1 sm:col-span-2 lg:col-span-1 xl:col-span-1">
+<p class="text-blue-500 text-lg sm:text-xl font-semibold leading-normal">Informational</p>
+<p class="text-[var(--text-primary)] text-4xl sm:text-5xl font-bold leading-tight">5</p>
+</div>
+</div>
+</section>
+<section>
+<h3 class="text-[var(--text-primary)] text-2xl sm:text-3xl font-semibold leading-tight tracking-tight px-2 sm:px-4 pb-6 pt-2">Vulnerability Details</h3>
+<ul class="space-y-8">
+<li class="rounded-xl border border-[var(--border-color)] bg-[var(--secondary-color)] shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl scroll-mt-36 lg:scroll-mt-28" id="vulnerability-sql-injection">
+<details open="">
+<summary class="p-6 sm:p-8 cursor-pointer">
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+<div class="flex-1">
+<h4 class="text-[var(--text-primary)] text-xl sm:text-2xl font-semibold leading-tight">SQL Injection Vulnerability</h4>
+<span class="inline-block mt-2 px-3 py-1 sm:px-4 sm:py-1.5 text-xs sm:text-sm font-bold rounded-full severity-critical">Critical</span>
+</div>
+<div class="text-[var(--primary-color)]">
+<svg class="size-6 details-arrow-closed" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="m19.5 8.25-7.5 7.5-7.5-7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<svg class="size-6 details-arrow-open" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="m4.5 15.75 7.5-7.5 7.5 7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</div>
+<div class="mt-4">
+<p class="text-[var(--text-primary)] text-base font-semibold mb-2">Curl Command:</p>
+<pre class="bg-gray-900 text-gray-100 p-4 rounded-lg text-sm overflow-x-auto shadow-inner"><code>curl -X POST -d "username=' OR '1'='1' -- &amp;password=' OR '1'='1' -- " https://example.com/login</code></pre>
+</div>
+</summary>
+<div class="p-6 sm:p-8 pt-0">
+<div class="space-y-4 mt-6 border-t border-[var(--border-color)] pt-6">
+<p class="text-[var(--text-primary)] text-base leading-relaxed">
+<strong class="font-semibold">Description:</strong> A critical SQL injection vulnerability was detected in the user authentication module. This allows attackers to bypass authentication and gain unauthorized access to the database.
+                          </p>
+<p class="text-[var(--text-primary)] text-base leading-relaxed">
+<strong class="font-semibold">Recommendation:</strong> Implement parameterized queries or prepared statements to prevent SQL injection attacks. Ensure proper input validation and sanitization.
+                          </p>
+<p class="text-[var(--text-secondary)] text-sm leading-normal">
+<strong class="font-semibold text-[var(--text-secondary)]">Affected URL:</strong> <a class="text-[var(--primary-color)] hover:underline font-medium" href="#">https://example.com/login</a>
+</p>
+<p class="text-[var(--text-secondary)] text-sm leading-normal">
+<strong class="font-semibold text-[var(--text-secondary)]">References:</strong> <a class="text-[var(--primary-color)] hover:underline font-medium" href="#">OWASP SQL Injection Prevention Cheat Sheet</a>
+</p>
+</div>
+</div>
+</details>
+</li>
+<li class="rounded-xl border border-[var(--border-color)] bg-[var(--secondary-color)] shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl scroll-mt-36 lg:scroll-mt-28" id="vulnerability-xss">
+<details>
+<summary class="p-6 sm:p-8 cursor-pointer">
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+<div class="flex-1">
+<h4 class="text-[var(--text-primary)] text-xl sm:text-2xl font-semibold leading-tight">Cross-Site Scripting (XSS) Vulnerability</h4>
+<span class="inline-block mt-2 px-3 py-1 sm:px-4 sm:py-1.5 text-xs sm:text-sm font-bold rounded-full severity-high">High</span>
+</div>
+<div class="text-[var(--primary-color)]">
+<svg class="size-6 details-arrow-closed" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="m19.5 8.25-7.5 7.5-7.5-7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<svg class="size-6 details-arrow-open" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="m4.5 15.75 7.5-7.5 7.5 7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</div>
+<div class="mt-4">
+<p class="text-[var(--text-primary)] text-base font-semibold mb-2">Curl Command (Example Payload):</p>
+<pre class="bg-gray-900 text-gray-100 p-4 rounded-lg text-sm overflow-x-auto shadow-inner"><code>curl -X POST -d "comment=&lt;script&gt;alert('XSS')&lt;/script&gt;" https://example.com/blog/post/123/comment</code></pre>
+</div>
+</summary>
+<div class="p-6 sm:p-8 pt-0">
+<div class="space-y-4 mt-6 border-t border-[var(--border-color)] pt-6">
+<p class="text-[var(--text-primary)] text-base leading-relaxed">
+<strong class="font-semibold">Description:</strong> A high-severity XSS vulnerability was found in the comment section. Attackers can inject malicious scripts to steal user cookies or perform other malicious actions.
+                          </p>
+<p class="text-[var(--text-primary)] text-base leading-relaxed">
+<strong class="font-semibold">Recommendation:</strong> Implement proper output encoding and input validation to prevent XSS attacks. Use a Content Security Policy (CSP) to restrict script execution.
+                          </p>
+<p class="text-[var(--text-secondary)] text-sm leading-normal">
+<strong class="font-semibold text-[var(--text-secondary)]">Affected URL:</strong> <a class="text-[var(--primary-color)] hover:underline font-medium" href="#">https://example.com/blog/post/123#comments</a>
+</p>
+<p class="text-[var(--text-secondary)] text-sm leading-normal">
+<strong class="font-semibold text-[var(--text-secondary)]">References:</strong> <a class="text-[var(--primary-color)] hover:underline font-medium" href="#">OWASP XSS Prevention Cheat Sheet</a>
+</p>
+</div>
+</div>
+</details>
+</li>
+<li class="rounded-xl border border-[var(--border-color)] bg-[var(--secondary-color)] shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl scroll-mt-36 lg:scroll-mt-28" id="vulnerability-idor">
+<details>
+<summary class="p-6 sm:p-8 cursor-pointer">
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+<div class="flex-1">
+<h4 class="text-[var(--text-primary)] text-xl sm:text-2xl font-semibold leading-tight">Insecure Direct Object References (IDOR)</h4>
+<span class="inline-block mt-2 px-3 py-1 sm:px-4 sm:py-1.5 text-xs sm:text-sm font-bold rounded-full severity-medium">Medium</span>
+</div>
+<div class="text-[var(--primary-color)]">
+<svg class="size-6 details-arrow-closed" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="m19.5 8.25-7.5 7.5-7.5-7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<svg class="size-6 details-arrow-open" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="m4.5 15.75 7.5-7.5 7.5 7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</div>
+<div class="mt-4">
+<p class="text-[var(--text-primary)] text-base font-semibold mb-2">Curl Command (Attempt to access another user's profile):</p>
+<pre class="bg-gray-900 text-gray-100 p-4 rounded-lg text-sm overflow-x-auto shadow-inner"><code>curl -H "Cookie: session=user_session_cookie" https://example.com/profile/2</code></pre>
+</div>
+</summary>
+<div class="p-6 sm:p-8 pt-0">
+<div class="space-y-4 mt-6 border-t border-[var(--border-color)] pt-6">
+<p class="text-[var(--text-primary)] text-base leading-relaxed">
+<strong class="font-semibold">Description:</strong> An IDOR vulnerability was identified in the user profile management. Users can access or modify other users' profiles by manipulating the object identifiers.
+                          </p>
+<p class="text-[var(--text-primary)] text-base leading-relaxed">
+<strong class="font-semibold">Recommendation:</strong> Implement proper authorization checks to ensure users can only access their own resources. Use indirect references or UUIDs instead of sequential IDs.
+                          </p>
+<p class="text-[var(--text-secondary)] text-sm leading-normal">
+<strong class="font-semibold text-[var(--text-secondary)]">Affected URL:</strong> <a class="text-[var(--primary-color)] hover:underline font-medium" href="#">https://example.com/profile/1 (where 1 is a user ID)</a>
+</p>
+<p class="text-[var(--text-secondary)] text-sm leading-normal">
+<strong class="font-semibold text-[var(--text-secondary)]">References:</strong> <a class="text-[var(--primary-color)] hover:underline font-medium" href="#">OWASP IDOR Prevention</a>
+</p>
+</div>
+</div>
+</details>
+</li>
+<li class="rounded-xl border border-[var(--border-color)] bg-[var(--secondary-color)] shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl scroll-mt-36 lg:scroll-mt-28" id="vulnerability-missing-headers">
+<details>
+<summary class="p-6 sm:p-8 cursor-pointer">
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+<div class="flex-1">
+<h4 class="text-[var(--text-primary)] text-xl sm:text-2xl font-semibold leading-tight">Missing Security Headers</h4>
+<span class="inline-block mt-2 px-3 py-1 sm:px-4 sm:py-1.5 text-xs sm:text-sm font-bold rounded-full severity-low">Low</span>
+</div>
+<div class="text-[var(--primary-color)]">
+<svg class="size-6 details-arrow-closed" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="m19.5 8.25-7.5 7.5-7.5-7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<svg class="size-6 details-arrow-open" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="m4.5 15.75 7.5-7.5 7.5 7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</div>
+<div class="mt-4">
+<p class="text-[var(--text-primary)] text-base font-semibold mb-2">Curl Command (Check headers):</p>
+<pre class="bg-gray-900 text-gray-100 p-4 rounded-lg text-sm overflow-x-auto shadow-inner"><code>curl -I https://example.com</code></pre>
+</div>
+</summary>
+<div class="p-6 sm:p-8 pt-0">
+<div class="space-y-4 mt-6 border-t border-[var(--border-color)] pt-6">
+<p class="text-[var(--text-primary)] text-base leading-relaxed">
+<strong class="font-semibold">Description:</strong> Several important security headers, such as Strict-Transport-Security and X-Frame-Options, are missing from the server response. This can expose the application to various attacks.
+                          </p>
+<p class="text-[var(--text-primary)] text-base leading-relaxed">
+<strong class="font-semibold">Recommendation:</strong> Configure the web server to include all recommended security headers. Refer to the OWASP Secure Headers Project for guidance.
+                          </p>
+<p class="text-[var(--text-secondary)] text-sm leading-normal">
+<strong class="font-semibold text-[var(--text-secondary)]">Affected URL:</strong> <a class="text-[var(--primary-color)] hover:underline font-medium" href="#">https://example.com (Applies to all responses)</a>
+</p>
+<p class="text-[var(--text-secondary)] text-sm leading-normal">
+<strong class="font-semibold text-[var(--text-secondary)]">References:</strong> <a class="text-[var(--primary-color)] hover:underline font-medium" href="#">OWASP Secure Headers Project</a>
+</p>
+</div>
+</div>
+</details>
+</li>
+<li class="rounded-xl border border-[var(--border-color)] bg-[var(--secondary-color)] shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl scroll-mt-36 lg:scroll-mt-28" id="vulnerability-outdated-software">
+<details>
+<summary class="p-6 sm:p-8 cursor-pointer">
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+<div class="flex-1">
+<h4 class="text-[var(--text-primary)] text-xl sm:text-2xl font-semibold leading-tight">Outdated Software Components</h4>
+<span class="inline-block mt-2 px-3 py-1 sm:px-4 sm:py-1.5 text-xs sm:text-sm font-bold rounded-full severity-informational">Informational</span>
+</div>
+<div class="text-[var(--primary-color)]">
+<svg class="size-6 details-arrow-closed" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="m19.5 8.25-7.5 7.5-7.5-7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<svg class="size-6 details-arrow-open" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="m4.5 15.75 7.5-7.5 7.5 7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</div>
+<div class="mt-4">
+<p class="text-[var(--text-primary)] text-base font-semibold mb-2">Curl Command (Example for checking server version):</p>
+<pre class="bg-gray-900 text-gray-100 p-4 rounded-lg text-sm overflow-x-auto shadow-inner"><code>curl -I https://example.com | grep "Server"</code></pre>
+</div>
+</summary>
+<div class="p-6 sm:p-8 pt-0">
+<div class="space-y-4 mt-6 border-t border-[var(--border-color)] pt-6">
+<p class="text-[var(--text-primary)] text-base leading-relaxed">
+<strong class="font-semibold">Description:</strong> The scan identified several outdated software components, including the web server (e.g., Apache 2.4.50) and some JavaScript libraries (e.g., jQuery 3.1.0). This can introduce known vulnerabilities.
+                          </p>
+<p class="text-[var(--text-primary)] text-base leading-relaxed">
+<strong class="font-semibold">Recommendation:</strong> Regularly update all software components to the latest versions. Use a vulnerability scanner to identify and address outdated components.
+                          </p>
+<p class="text-[var(--text-secondary)] text-sm leading-normal">
+<strong class="font-semibold text-[var(--text-secondary)]">Affected URL:</strong> <a class="text-[var(--primary-color)] hover:underline font-medium" href="#">https://example.com (Server response headers, static assets)</a>
+</p>
+<p class="text-[var(--text-secondary)] text-sm leading-normal">
+<strong class="font-semibold text-[var(--text-secondary)]">References:</strong> <a class="text-[var(--primary-color)] hover:underline font-medium" href="#">National Vulnerability Database (NVD)</a>
+</p>
+</div>
+</div>
+</details>
+</li>
+</ul>
+</section>
+</div>
+</div>
+</main>
+</div>
+<footer class="text-center py-8 border-t border-[var(--border-color)] bg-[var(--secondary-color)] lg:ml-72">
+<p class="text-[var(--text-secondary)] text-sm">© 2024 Security Scan Inc. All rights reserved.</p>
+</footer>
+</div>
+</div>
+
+</body></html>
