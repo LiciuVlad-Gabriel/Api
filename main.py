@@ -13,25 +13,35 @@ import uuid
 from zapv2 import ZAPv2
 import time
 import asyncio
-from db.db import database, User
+from db.db import User, Base, engine, database
+from routers import login
 
 load_dotenv()
 os.makedirs(os.path.join(os.getcwd(), "reports"), exist_ok=True)
 templates = Jinja2Templates(directory="templates")
-zap = ZAPv2(apikey='', proxies={'http': 'http://zap:8080', 'https': 'http://zap:8080'})
-app = FastAPI()
+zap = ZAPv2(apikey="", proxies={"http": "http://zap:8080", "https": "http://zap:8080"})
 
+Base.metadata.create_all(bind=engine)
+
+app = FastAPI()
+app.include_router(login.router)
 app.include_router(scan.router, prefix="/api/v0")
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
 
 @app.get("/", response_class=HTMLResponse)
 async def index(request: Request):
-    return templates.TemplateResponse("index.html", {"request": request, "message": "Hello from FastAPI!"})
+    return templates.TemplateResponse(
+        "index.html", {"request": request, "message": "Hello from FastAPI!"}
+    )
+
 
 @app.get("/report", response_class=HTMLResponse)
 async def report(request: Request):
-    return templates.TemplateResponse("report.html", {"request": request, "message": "Hello from FastAPI!"})
+    return templates.TemplateResponse(
+        "report.html", {"request": request, "message": "Hello from FastAPI!"}
+    )
+
 
 @app.on_event("startup")
 async def startup():
@@ -40,10 +50,12 @@ async def startup():
     # create a dummy entry
     await add_user()
 
+
 @app.on_event("shutdown")
 async def shutdown():
     if database.is_connected:
         await database.disconnect()
+
 
 if __name__ == "__main__":  # pragma: no cover
     server = Server(

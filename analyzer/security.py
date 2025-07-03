@@ -1,26 +1,28 @@
-
-
-
 import os
 import subprocess
 import time
 
 
 REPORTS_DIR = os.path.join(os.getcwd(), "reports")
+
+
 async def do_scan(url: str, depth: int, report_id: str):
     report_path = os.path.join(REPORTS_DIR, f"{report_id}.html")
     try:
         zap.core.delete_all_alerts()
-        zap.core.new_session(name="scan-"+report_id, overwrite=True)
-        print("scan-"+report_id)
+        zap.core.new_session(name="scan-" + report_id, overwrite=True)
+        print("scan-" + report_id)
         # 1) Configure spider depth
         zap.spider.set_option_max_depth(depth)
-        zap.context.exclude_from_context("default", ".*\\.(png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|eot|mp4|webm|m4v|avi|pdf|webp).*")
-        #zap.core.set_option_max_response_body_size_in_bytes(104857600)
+        zap.context.exclude_from_context(
+            "default",
+            ".*\\.(png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|eot|mp4|webm|m4v|avi|pdf|webp).*",
+        )
+        # zap.core.set_option_max_response_body_size_in_bytes(104857600)
 
         # 2) (Optional) limit active-scan duration to 5 minutes
-        #zap.ascan.set_option_max_scan_duration_in_mins(5)
-         # 2) Start the spider
+        # zap.ascan.set_option_max_scan_duration_in_mins(5)
+        # 2) Start the spider
         spider_id = zap.spider.scan(url)
         print(f"[{report_id}] Spider started (ID {spider_id})")
 
@@ -32,12 +34,12 @@ async def do_scan(url: str, depth: int, report_id: str):
         print(f"[{report_id}] Spider completed, starting Active Scan")
 
         # 4) (Optional) throttle the Active Scan
-        #zap.ascan.set_option_max_scan_duration_in_mins(5)
-        #zap.ascan.set_option_target_params_injectable(True)
+        # zap.ascan.set_option_max_scan_duration_in_mins(5)
+        # zap.ascan.set_option_target_params_injectable(True)
         zap.ascan.set_option_prompt_to_clear_finished_scans(False)
         # 5) Start active scan
         scan_id = zap.ascan.scan(url, recurse=True)
-        
+
         print(f"[{report_id}] Active scan started (ID {scan_id})")
 
         # 6) Poll the scan status
@@ -56,8 +58,6 @@ async def do_scan(url: str, depth: int, report_id: str):
             f.write(html)
     except Exception as e:
         print(f"[{report_id}] Error during scan: {e}")
-
-
 
 
 async def fast_scan_wapidi(url: str, depth: int, report_id: str):
@@ -87,17 +87,25 @@ async def fast_scan_wapidi(url: str, depth: int, report_id: str):
     try:
         result = subprocess.run(
             [
-                "timeout", "620s", "wapiti",
-                "-u", url,
-                "--max-scan-time", "600",
-                "-S", "aggressive",
-                "--max-files-per-dir", "50",
-                "--format", "json",
-                "-o", report_path
+                "timeout",
+                "620s",
+                "wapiti",
+                "-u",
+                url,
+                "--max-scan-time",
+                "600",
+                "-S",
+                "aggressive",
+                "--max-files-per-dir",
+                "50",
+                "--format",
+                "json",
+                "-o",
+                report_path,
             ],
             capture_output=True,
             text=True,
-            check=True  # ridică excepție dacă comanda eșuează
+            check=True,  # ridică excepție dacă comanda eșuează
         )
         print(f"Wapiti scan completed: {report_path}")
         print(result.stdout)
