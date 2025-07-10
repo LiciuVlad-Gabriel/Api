@@ -34,21 +34,3 @@ class LoginLogic(BaseModel):
     password: str
 
 
-class UpdatePasswordLogic(BaseModel):
-    mail: EmailStr
-    old_password: str
-    new_password: str
-
-    @validator("new_password")
-    def new_password_complexity(cls, v):
-        if len(v) < 6:
-            raise ValueError("Password needs to be at least 6 letters long")
-        if not re.search(r"[A-Z]", v):
-            raise ValueError("Password needs to have at least an uppers case letter")
-        if not re.search(r"[a-z]", v):
-            raise ValueError("Password needs to have at least an lower case letter")
-        if not re.search(r"\d", v):
-            raise ValueError("Password needs to have at least a number")
-        if not re.search(r'[!@#$%^&*(),.?":{}|<>]', v):
-            raise ValueError("Passwords needs to have at least a special character")
-        return v

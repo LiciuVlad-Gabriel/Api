@@ -33,15 +33,3 @@ def delete_user(mail: str, db: Session):
         return False
 
 
-def update_user_password(mail: str, new_password: str, db: Session):
-    try:
-        user = db.query(User).filter(User.mail == mail).first()
-        if not user:
-            return None
-        user.password = hash_password(new_password)
-        db.commit()
-        return user
-    except SQLAlchemyError:
-        db.rollback()
-        logger.exception("Error updating password for user %s", mail)
-        return None
