@@ -1,11 +1,11 @@
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
-from models.login_logic import RegisterBlueprint
+from models.login_logic import RegisterLogic
 from utils.utils import hash_password, logger
 from db.db import User
 
 
-def create_user(user: RegisterBlueprint, ip: str, db: Session):
+def create_user(user: RegisterLogic, ip: str, db: Session):
     hashed = hash_password(user.password)
     new_user = User(mail=user.mail, password=hashed, ip=ip)
     try:
@@ -31,5 +31,3 @@ def delete_user(mail: str, db: Session):
         db.rollback()
         logger.exception("Error deleting user %s", mail)
         return False
-
-
